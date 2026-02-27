@@ -4,7 +4,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const User = require('./models/User');
+const User = require('./models/user');
 
 
 dotenv.config(); 
@@ -16,17 +16,17 @@ mongoose.connect(process.env.MONGODB_URI)
     .then(async () => {
         console.log('Подключились к MongoDB');
 
-        // Проверяем наличие администратора
-        const adminExists = await User.exists({ login: 'ROM' });
+       
+        const adminExists = await User.exists({ login: 'Admin26' });
         if (!adminExists) {
-            const hashedPassword = await bcrypt.hash('RoV', 10);
+            const hashedPassword = await bcrypt.hash(' Demo20 ', 10);
             const newAdmin = new User({
-                login: 'ROMHIT',
+                login: 'Admin26',
                 password: hashedPassword,
                 fio: 'Роман Администратор',
                 phoneNumber: '+7 (999) 999-99-99',
                 email: 'admin@example.com',
-                userStatus: '2' // статус администратора
+                userStatus: '2' 
             });
             await newAdmin.save()
                 .then(() => console.log('Автоматически создана учётная запись администратора'))

@@ -1,5 +1,7 @@
-const { default: mongoose } = require('mongoose');
-const moongoose = require('moongoose');
+
+
+const  mongoose = require('mongoose');
+
  const userShema = new mongoose.Schema({
 
 Login:{type:String, required:true,unique:true},
